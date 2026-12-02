@@ -1,12 +1,13 @@
 # LANBON LOIP and MQTT — public developer package
 
-Version **1.0.0**. This repository distributes protocol documentation, JSON schemas, request examples and Home Assistant MQTT configuration examples. It contains no device firmware, private source history, broker credentials or access tokens.
+Documentation package **1.0.1** (Core/MQTT protocol 1.0.0). This repository distributes protocol documentation, JSON schemas, request examples and Home Assistant MQTT configuration examples. It contains no device firmware, private source history, broker credentials or access tokens.
 
 - [Supported sales models, factory software and capability mapping](docs/PRODUCT-PROFILE.md)
 - [Home Assistant direct integration and MQTT setup](docs/QUICKSTART.md)
 - Protocol references: [Core](spec/LOIP-v1-Core.md), [HTTP](spec/LOIP-v1-HTTP.md), [Events](spec/LOIP-v1-Events.md), [MQTT](spec/LOIP-v1-MQTT.md), [Security](spec/LOIP-v1-Security.md), [Versioning](spec/LOIP-v1-Versioning.md)
+- [Component vocabulary](device-types/Component-Catalog.md) (generic, capability-dependent)
 - [Schemas](schemas/) and [examples](examples/); `examples/manifest.json` maps JSON examples to their schemas.
-- [Release ZIP and SHA-256](https://github.com/LANBON2026/loip-protocol/releases/tag/v1.0.0)
+- [Release ZIP and SHA-256](https://github.com/LANBON2026/loip-protocol/releases/tag/v1.0.1)
 
 The reference vocabulary is broader than any individual product. **Use PRODUCT-PROFILE.md for current product support**; never infer support from a schema enum alone. The detailed protocol references are in Chinese; English installation and product mapping are provided above. Customer website guides are separately maintained in English, Chinese, Spanish and Arabic.
 
