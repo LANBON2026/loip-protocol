@@ -1,0 +1,7 @@
+      position_topic: "loip/GATEWAY_ID/d/DEVICE_ID/c/cover:1/state"
+      position_template: "{{ value_json.state.position }}"
+      set_position_topic: "loip/GATEWAY_ID/d/DEVICE_ID/c/cover:1/command"
+      set_position_template: >-
+        {"request_id":"ha-{{ (as_timestamp(now()) * 1000) | int }}","device_id":"DEVICE_ID","component_id":"cover:1","command":"set_position","params":{"position":{{ position | int }}}}
+      position_closed: 0
+      position_open: 100

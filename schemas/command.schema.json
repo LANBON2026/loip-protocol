@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "command.schema.json",
+  "title": "LOIP v1 Command",
+  "type": "object",
+  "required": ["request_id", "device_id", "component_id", "command", "params"],
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[ -~]+$"
+    },
+    "device_id": {"type": "string", "pattern": "^[0-9a-f]{12}$"},
+    "component_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*:[1-9][0-9]*$",
+      "maxLength": 64
+    },
+    "command": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "maxLength": 48
+    },
+    "params": {"type": "object"}
+  },
+  "additionalProperties": false
+}

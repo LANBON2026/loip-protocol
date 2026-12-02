@@ -1,0 +1,13 @@
+{
+  "command-switch-on.json": "command.schema.json",
+  "command-cover-position.json": "command.schema.json",
+  "event-state-changed.json": "event.schema.json",
+  "info-l10.json": "info.schema.json",
+  "mqtt-discovery-switch.json": "mqtt-discovery.schema.json",
+  "mqtt-state-switch.json": "mqtt-state.schema.json",
+  "mqtt-state-switch-off.json": "mqtt-state.schema.json",
+  "response-completed.json": "response.schema.json",
+  "response-device-offline.json": "response.schema.json",
+  "snapshot-l10-4gang.json": "device-list.schema.json",
+  "snapshot-fan-light.json": "device-list.schema.json"
+}

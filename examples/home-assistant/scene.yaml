@@ -1,0 +1,11 @@
+script:
+  lanbon_scene_1:
+    alias: "LANBON Scene 1"
+    sequence:
+      - action: mqtt.publish
+        data:
+          topic: "loip/GATEWAY_ID/d/DEVICE_ID/c/scene:1/command"
+          qos: 1
+          retain: false
+          payload: >-
+            {"request_id":"ha-{{ (as_timestamp(now()) * 1000) | int }}","device_id":"DEVICE_ID","component_id":"scene:1","command":"set_on","params":{"on":true}}

@@ -1,0 +1,107 @@
+{
+  "protocol_version": "1.0.0",
+  "gateway_id": "aabbccddeeff",
+  "revision": "101",
+  "devices": [
+    {
+      "id": "aabbccddeeff",
+      "name": "Living Room Panel",
+      "manufacturer": "LANBON",
+      "series": "L10",
+      "model": "L10-HS",
+      "firmware_version": "1.1.27-loip",
+      "online": true,
+      "role": "gateway",
+      "components": [
+        {
+          "id": "switch:1",
+          "type": "switch",
+          "name": "Ceiling Light",
+          "enabled": true,
+          "features": [
+            "on_off"
+          ],
+          "commands": [
+            "set_on",
+            "toggle",
+            "set_name"
+          ],
+          "state": {
+            "on": true
+          },
+          "constraints": {
+            "name": {
+              "max_bytes": 39
+            }
+          }
+        },
+        {
+          "id": "switch:2",
+          "type": "switch",
+          "name": "Wall Light",
+          "enabled": true,
+          "features": [
+            "on_off"
+          ],
+          "commands": [
+            "set_on",
+            "toggle",
+            "set_name"
+          ],
+          "state": {
+            "on": false
+          },
+          "constraints": {
+            "name": {
+              "max_bytes": 39
+            }
+          }
+        },
+        {
+          "id": "switch:3",
+          "type": "switch",
+          "name": "Lamp",
+          "enabled": true,
+          "features": [
+            "on_off"
+          ],
+          "commands": [
+            "set_on",
+            "toggle",
+            "set_name"
+          ],
+          "state": {
+            "on": false
+          },
+          "constraints": {
+            "name": {
+              "max_bytes": 39
+            }
+          }
+        },
+        {
+          "id": "switch:4",
+          "type": "switch",
+          "name": "Spare",
+          "enabled": true,
+          "features": [
+            "on_off"
+          ],
+          "commands": [
+            "set_on",
+            "toggle",
+            "set_name"
+          ],
+          "state": {
+            "on": false
+          },
+          "constraints": {
+            "name": {
+              "max_bytes": 39
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

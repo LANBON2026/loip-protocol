@@ -1,0 +1,9 @@
+{
+  "request_id": "01JABC124",
+  "ok": false,
+  "error": {
+    "code": "device_offline",
+    "message": "Target device is offline",
+    "details": {}
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mqtt-discovery.schema.json",
+  "title": "LOIP v1 MQTT Home Assistant discovery config",
+  "type": "object",
+  "required": [
+    "unique_id",
+    "platform",
+    "name",
+    "state_topic",
+    "command_topic",
+    "availability_topic",
+    "payload_available",
+    "payload_not_available",
+    "payload_on",
+    "payload_off",
+    "qos",
+    "retain",
+    "state_on",
+    "state_off",
+    "value_template",
+    "command_template",
+    "device"
+  ],
+  "properties": {
+    "unique_id": {
+      "type": "string",
+      "pattern": "^loip-[0-9a-f]{12}-[a-z][a-z0-9_]*-[1-9][0-9]*$",
+      "maxLength": 96
+    },
+    "object_id": {"type": "string", "maxLength": 96},
+    "platform": {
+      "type": "string",
+      "enum": [
+        "switch",
+        "light",
+        "fan",
+        "cover",
+        "water_heater",
+        "climate",
+        "scene",
+        "button",
+        "sensor",
+        "binary_sensor"
+      ]
+    },
+    "name": {"type": "string", "minLength": 1, "maxLength": 64},
+    "state_topic": {"type": "string", "pattern": "^loip/[0-9a-f]{12}/d/[0-9a-f]{12}/c/.+/state$"},
+    "command_topic": {"type": "string", "pattern": "^loip/[0-9a-f]{12}/d/[0-9a-f]{12}/c/.+/command$"},
+    "availability_topic": {
+      "type": "string",
+      "pattern": "^loip/[0-9a-f]{12}(/d/[0-9a-f]{12})?/availability$"
+    },
+    "payload_available": {"const": "online"},
+    "payload_not_available": {"const": "offline"},
+    "payload_on": {"const": "ON"},
+    "payload_off": {"const": "OFF"},
+    "qos": {"const": 1},
+    "retain": {"const": false},
+    "state_on": {"const": "ON"},
+    "state_off": {"const": "OFF"},
+    "value_template": {"const": "{% if value_json.state.on %}ON{% else %}OFF{% endif %}"},
+    "command_template": {
+      "type": "string",
+      "minLength": 32,
+      "allOf": [
+        {"pattern": "now\\(\\)"},
+        {"pattern": "value"},
+        {"not": {"pattern": "loip_request_id"}}
+      ]
+    },
+    "command_on_template": false,
+    "command_off_template": false,
+    "device": {
+      "type": "object",
+      "required": ["identifiers", "manufacturer"],
+      "properties": {
+        "identifiers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "pattern": "^loip-[0-9a-f]{12}$"}
+        },
+        "manufacturer": {"const": "LANBON"},
+        "name": {"type": "string", "maxLength": 64}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

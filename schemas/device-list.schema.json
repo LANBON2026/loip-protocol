@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "device-list.schema.json",
+  "title": "LOIP v1 Device Snapshot",
+  "type": "object",
+  "required": ["protocol_version", "gateway_id", "revision", "devices"],
+  "properties": {
+    "protocol_version": {"type": "string", "pattern": "^1\\.[0-9]+\\.[0-9]+$"},
+    "gateway_id": {"type": "string", "pattern": "^[0-9a-f]{12}$"},
+    "revision": {"type": "string", "minLength": 1, "maxLength": 64},
+    "devices": {
+      "type": "array",
+      "items": {"$ref": "device.schema.json"},
+      "maxItems": 256
+    }
+  },
+  "additionalProperties": true
+}

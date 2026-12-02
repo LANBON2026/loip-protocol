@@ -1,0 +1,23 @@
+mqtt:
+  light:
+    - schema: template
+      name: "LANBON Dimmer"
+      unique_id: "lanbon_DEVICE_ID_light_1_manual"
+      command_topic: "loip/GATEWAY_ID/d/DEVICE_ID/c/light:1/command"
+      state_topic: "loip/GATEWAY_ID/d/DEVICE_ID/c/light:1/state"
+      state_template: "{{ 'on' if value_json.state.on else 'off' }}"
+      brightness_template: "{{ (value_json.state.brightness * 255 / 100) | round(0) | int }}"
+      command_on_template: >-
+        {% if brightness is defined %}
+        {"request_id":"ha-{{ (as_timestamp(now()) * 1000) | int }}","device_id":"DEVICE_ID","component_id":"light:1","command":"set_brightness","params":{"brightness":{{ (brightness * 100 / 255) | round(0) | int }}}}
+        {% else %}
+        {"request_id":"ha-{{ (as_timestamp(now()) * 1000) | int }}","device_id":"DEVICE_ID","component_id":"light:1","command":"set_on","params":{"on":true}}
+        {% endif %}
+      command_off_template: >-
+        {"request_id":"ha-{{ (as_timestamp(now()) * 1000) | int }}","device_id":"DEVICE_ID","component_id":"light:1","command":"set_on","params":{"on":false}}
+      availability_mode: all
+      availability:
+        - topic: "loip/GATEWAY_ID/availability"
+        - topic: "loip/GATEWAY_ID/d/DEVICE_ID/availability"
+      qos: 1
+      retain: false

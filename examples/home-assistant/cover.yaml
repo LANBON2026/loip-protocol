@@ -1,0 +1,37 @@
+mqtt:
+  cover:
+    - name: "LANBON Curtain"
+      unique_id: "lanbon_DEVICE_ID_cover_1_manual"
+      command_topic: "lanbon_ha/DEVICE_ID/cover_1/set"
+      payload_open: "open"
+      payload_close: "close"
+      payload_stop: "stop"
+      state_topic: "loip/GATEWAY_ID/d/DEVICE_ID/c/cover:1/state"
+      value_template: "{{ value_json.state.motion }}"
+      state_opening: "opening"
+      state_closing: "closing"
+      state_stopped: "stopped"
+      optimistic: false
+      availability_mode: all
+      availability:
+        - topic: "loip/GATEWAY_ID/availability"
+        - topic: "loip/GATEWAY_ID/d/DEVICE_ID/availability"
+      qos: 1
+      retain: false
+automation:
+  - id: "lanbon_DEVICE_ID_cover_1_command"
+    alias: "LANBON Curtain MQTT commands"
+    triggers:
+      - trigger: mqtt
+        topic: "lanbon_ha/DEVICE_ID/cover_1/set"
+    conditions:
+      - condition: template
+        value_template: "{{ trigger.payload in ['open', 'close', 'stop'] }}"
+    actions:
+      - action: mqtt.publish
+        data:
+          topic: "loip/GATEWAY_ID/d/DEVICE_ID/c/cover:1/command"
+          qos: 1
+          retain: false
+          payload: >-
+            {"request_id":"ha-{{ (as_timestamp(now()) * 1000) | int }}","device_id":"DEVICE_ID","component_id":"cover:1","command":"{{ trigger.payload }}","params":{}}

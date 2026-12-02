@@ -1,0 +1,78 @@
+{
+  "protocol_version": "1.0.0",
+  "gateway_id": "aabbccddeeff",
+  "revision": "102",
+  "devices": [
+    {
+      "id": "aabbccddeeff",
+      "name": "Mesh Root",
+      "manufacturer": "LANBON",
+      "series": "L10",
+      "model": "L10-HS",
+      "online": true,
+      "role": "gateway",
+      "components": []
+    },
+    {
+      "id": "112233445566",
+      "name": "Bedroom Fan Panel",
+      "manufacturer": "LANBON",
+      "series": "L10",
+      "model": "L10-HF",
+      "online": true,
+      "role": "child",
+      "components": [
+        {
+          "id": "fan:1",
+          "type": "fan",
+          "name": "Ceiling Fan",
+          "enabled": true,
+          "features": [
+            "on_off",
+            "speed_levels"
+          ],
+          "commands": [
+            "set_on",
+            "set_speed_level",
+            "set_name"
+          ],
+          "state": {
+            "on": true,
+            "speed_level": 2
+          },
+          "constraints": {
+            "speed_level": {
+              "min": 0,
+              "max": 3,
+              "step": 1
+            },
+            "name": {
+              "max_bytes": 39
+            }
+          }
+        },
+        {
+          "id": "switch:1",
+          "type": "switch",
+          "name": "Fan Auxiliary Switch",
+          "enabled": true,
+          "features": [
+            "on_off"
+          ],
+          "commands": [
+            "set_on",
+            "set_name"
+          ],
+          "state": {
+            "on": false
+          },
+          "constraints": {
+            "name": {
+              "max_bytes": 39
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

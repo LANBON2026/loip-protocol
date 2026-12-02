@@ -1,0 +1,11 @@
+{
+  "protocol_version": "1.0.0",
+  "event_id": "boot7-109",
+  "revision": "106",
+  "type": "state_changed",
+  "device_id": "aabbccddeeff",
+  "component_id": "switch:2",
+  "state": {
+    "on": true
+  }
+}

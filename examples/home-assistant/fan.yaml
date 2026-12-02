@@ -1,0 +1,28 @@
+mqtt:
+  fan:
+    - name: "LANBON Fan"
+      unique_id: "lanbon_DEVICE_ID_fan_1_manual"
+      command_topic: "loip/GATEWAY_ID/d/DEVICE_ID/c/fan:1/command"
+      state_topic: "loip/GATEWAY_ID/d/DEVICE_ID/c/fan:1/state"
+      payload_on: "ON"
+      payload_off: "OFF"
+      state_value_template: "{{ 'ON' if value_json.state.on else 'OFF' }}"
+      command_template: >-
+        {"request_id":"ha-{{ (as_timestamp(now()) * 1000) | int }}","device_id":"DEVICE_ID","component_id":"fan:1","command":"set_on","params":{"on":{{ 'true' if value == 'ON' else 'false' }}}}
+      percentage_state_topic: "loip/GATEWAY_ID/d/DEVICE_ID/c/fan:1/state"
+      percentage_value_template: "{{ (value_json.state.speed_level * 100 / 3) | round(0) | int }}"
+      percentage_command_topic: "loip/GATEWAY_ID/d/DEVICE_ID/c/fan:1/command"
+      percentage_command_template: >-
+        {% if value | int <= 0 %}
+        {"request_id":"ha-{{ (as_timestamp(now()) * 1000) | int }}","device_id":"DEVICE_ID","component_id":"fan:1","command":"set_on","params":{"on":false}}
+        {% else %}
+        {"request_id":"ha-{{ (as_timestamp(now()) * 1000) | int }}","device_id":"DEVICE_ID","component_id":"fan:1","command":"set_speed_level","params":{"speed_level":{{ 1 if value | int <= 33 else (2 if value | int <= 67 else 3) }}}}
+        {% endif %}
+      speed_range_min: 1
+      speed_range_max: 100
+      availability_mode: all
+      availability:
+        - topic: "loip/GATEWAY_ID/availability"
+        - topic: "loip/GATEWAY_ID/d/DEVICE_ID/availability"
+      qos: 1
+      retain: false

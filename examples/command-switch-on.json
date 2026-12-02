@@ -1,0 +1,9 @@
+{
+  "request_id": "01JABC123",
+  "device_id": "aabbccddeeff",
+  "component_id": "switch:2",
+  "command": "set_on",
+  "params": {
+    "on": true
+  }
+}

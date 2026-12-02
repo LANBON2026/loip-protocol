@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "device.schema.json",
+  "title": "LOIP v1 Device",
+  "type": "object",
+  "required": ["id", "name", "manufacturer", "series", "model", "online", "role", "components"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[0-9a-f]{12}$"},
+    "name": {"type": "string", "minLength": 1, "maxLength": 64},
+    "manufacturer": {"type": "string", "minLength": 1, "maxLength": 64},
+    "series": {"type": "string", "minLength": 1, "maxLength": 32},
+    "model": {"type": "string", "minLength": 1, "maxLength": 64},
+    "firmware_version": {"type": "string", "maxLength": 64},
+    "hardware_version": {"type": "string", "maxLength": 64},
+    "online": {"type": "boolean"},
+    "role": {"enum": ["gateway", "child"]},
+    "components": {
+      "type": "array",
+      "items": {"$ref": "component.schema.json"},
+      "maxItems": 64
+    },
+    "diagnostics": {"type": "object"}
+  },
+  "additionalProperties": true
+}

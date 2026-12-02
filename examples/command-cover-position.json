@@ -1,0 +1,9 @@
+{
+  "request_id": "01JABC124",
+  "device_id": "223344556677",
+  "component_id": "cover:1",
+  "command": "set_position",
+  "params": {
+    "position": 80
+  }
+}

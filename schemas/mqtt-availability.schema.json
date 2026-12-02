@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mqtt-availability.schema.json",
+  "title": "LOIP v1 MQTT availability payload",
+  "type": "string",
+  "enum": ["online", "offline"]
+}

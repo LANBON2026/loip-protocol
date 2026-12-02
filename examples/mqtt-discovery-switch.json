@@ -1,0 +1,26 @@
+{
+  "unique_id": "loip-aabbccddeeff-switch-2",
+  "object_id": "aabbccddeeff_switch_2",
+  "platform": "switch",
+  "name": "Ceiling Light",
+  "state_topic": "loip/aabbccddeeff/d/aabbccddeeff/c/switch:2/state",
+  "command_topic": "loip/aabbccddeeff/d/aabbccddeeff/c/switch:2/command",
+  "availability_topic": "loip/aabbccddeeff/availability",
+  "payload_available": "online",
+  "payload_not_available": "offline",
+  "payload_on": "ON",
+  "payload_off": "OFF",
+  "qos": 1,
+  "retain": false,
+  "state_on": "ON",
+  "state_off": "OFF",
+  "value_template": "{% if value_json.state.on %}ON{% else %}OFF{% endif %}",
+  "command_template": "{\"request_id\":\"{{ now().strftime('%Y%m%d%H%M%S%f') }}-{{ range(100000,199999)|random }}\",\"device_id\":\"aabbccddeeff\",\"component_id\":\"switch:2\",\"command\":\"set_on\",\"params\":{\"on\":{% if value == 'ON' %}true{% else %}false{% endif %}}}",
+  "device": {
+    "identifiers": [
+      "loip-aabbccddeeff"
+    ],
+    "manufacturer": "LANBON",
+    "name": "Living Room Panel"
+  }
+}

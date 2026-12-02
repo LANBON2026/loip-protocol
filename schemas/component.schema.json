@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "component.schema.json",
+  "title": "LOIP v1 Component",
+  "type": "object",
+  "required": ["id", "type", "name", "enabled", "features", "commands", "state", "constraints"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*:[1-9][0-9]*$",
+      "maxLength": 64
+    },
+    "type": {
+      "type": "string",
+      "pattern": "^(switch|light|fan|cover|water_heater|climate|scene|button|sensor|binary_sensor|alarm_control_panel|siren|remote|repeater|x_[a-z0-9]+_[a-z0-9_]+)$",
+      "maxLength": 48
+    },
+    "name": {"type": "string", "minLength": 1, "maxLength": 64},
+    "enabled": {"type": "boolean"},
+    "features": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$", "maxLength": 48},
+      "uniqueItems": true,
+      "maxItems": 32
+    },
+    "commands": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$", "maxLength": 48},
+      "uniqueItems": true,
+      "maxItems": 32
+    },
+    "state": {"type": "object"},
+    "constraints": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "object",
+          "required": ["max_bytes"],
+          "properties": {
+            "max_bytes": {"type": "integer", "minimum": 1, "maximum": 4096}
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

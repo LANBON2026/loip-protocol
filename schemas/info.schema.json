@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "info.schema.json",
+  "title": "LOIP v1 Gateway Info",
+  "type": "object",
+  "required": [
+    "protocol",
+    "protocol_version",
+    "gateway_id",
+    "manufacturer",
+    "series",
+    "model",
+    "firmware_version",
+    "api_enabled",
+    "transports",
+    "limits"
+  ],
+  "properties": {
+    "protocol": {"const": "loip"},
+    "protocol_version": {"type": "string", "pattern": "^1\\.[0-9]+\\.[0-9]+$"},
+    "gateway_id": {"type": "string", "pattern": "^[0-9a-f]{12}$"},
+    "manufacturer": {"type": "string", "minLength": 1, "maxLength": 64},
+    "series": {"type": "string", "minLength": 1, "maxLength": 32},
+    "model": {"type": "string", "minLength": 1, "maxLength": 64},
+    "firmware_version": {"type": "string", "minLength": 1, "maxLength": 64},
+    "hardware_version": {"type": "string", "maxLength": 64},
+    "api_enabled": {"type": "boolean"},
+    "transports": {
+      "type": "object",
+      "required": ["http", "events"],
+      "properties": {
+        "http": {"const": true},
+        "events": {"enum": ["websocket", "polling"]}
+      },
+      "additionalProperties": true
+    },
+    "limits": {
+      "type": "object",
+      "required": [
+        "max_command_body_bytes",
+        "max_devices",
+        "max_components_per_device",
+        "offline_retention_seconds"
+      ],
+      "properties": {
+        "max_command_body_bytes": {"type": "integer", "minimum": 1024},
+        "max_devices": {"type": "integer", "minimum": 1},
+        "max_components_per_device": {"type": "integer", "minimum": 1},
+        "offline_retention_seconds": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}
